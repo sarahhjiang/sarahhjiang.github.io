@@ -296,6 +296,7 @@ span.highlight {
   display: block;
   width: 100%;
   max-width: 100%;
+  aspect-ratio: 5 / 7; /* width / height; 1 / 1 is a perfect circle, smaller = taller oval */
   border-radius: 50%;
   overflow: hidden;
 }
@@ -314,9 +315,10 @@ span.highlight {
 .profile-photo {
   display: block;
   width: 100%;
-  height: auto;
-  transform: scale(1.25);
-  transform-origin: 53% 55%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.15);
+  transform-origin: 50% 60%;
 }
 
 @media (max-width: 760px) {
