@@ -317,8 +317,9 @@ span.highlight {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: 50% 40%; /* keep the face in frame */
   transform: scale(1.15);
-  transform-origin: 50% 60%;
+  transform-origin: 50% 45%;
 }
 
 @media (max-width: 760px) {
@@ -333,8 +334,24 @@ span.highlight {
   .profile-photo-mobile-wrapper {
     display: block !important;
     margin: 12px auto 16px;
+    width: 220px; /* explicit: % width collapses inside an auto-width table cell */
+    max-width: 100%;
+  }
+
+  .profile-photo-link--mobile {
+    position: relative;
+    width: 220px;
+    max-width: 100%;
+    height: 0;
+    padding-bottom: 140%; /* 5:7 ratio without relying on aspect-ratio */
+  }
+
+  .profile-photo--mobile {
+    position: absolute;
+    top: 0;
+    left: 0;
     width: 100%;
-    max-width: 220px;
+    height: 100%;
   }
 
   .stack-on-mobile {
